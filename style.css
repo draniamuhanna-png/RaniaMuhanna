@@ -179,3 +179,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--sbt,var(--cara)) var(--sbk,var(-
 .mvh.on{display:grid}
 .mvh svg{width:20px;height:20px}
 .mvh.drag{cursor:grabbing}
+
+/* v44: صورة شاشة جاهزة: تكبير وتصغير، مكانها، لون خلفية، والزر يبقى في الأسفل */
+.shotw{position:absolute;inset:0;overflow:hidden}
+.shotw .ms-shot{position:absolute;left:50%;height:auto;transform:translateX(-50%);object-fit:initial;display:block}
+.shotw .ms-b{position:absolute;left:6cqw;right:6cqw;bottom:6cqw;margin:0;z-index:1}

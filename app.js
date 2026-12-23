@@ -34,7 +34,7 @@ for (const a of document.querySelectorAll('a.wa')) { a.href = WA; a.target = '_b
 /* شاشات الجوال */
 function scrHTML(c) {
   c = c || {}; const im = (s, cl) => s ? `<img class="${cl || ''}" src="${esc(s)}" alt="">` : '';
-  if (c.shot) return `<img class="ms-shot" src="${esc(c.shot)}" alt="">`;
+  if (c.shot) { const z = num(c.shotZoom, 100), y = num(c.shotY, 0); return `<div class="shotw" style="background:${esc(c.shotBg || 'transparent')}"><img class="ms-shot" src="${esc(c.shot)}" alt="" style="width:${z}%;top:${y}%">${c.btn ? `<div class="ms-b">${esc(c.btn)}</div>` : ''}</div>` }
   if (c.kind === 'chat') return `<div class="chat"><div class="chat-h"><i${c.avatar ? ` style="background-image:url('${esc(c.avatar)}')"` : ''}></i><div><b>${esc(c.name)}</b><small>${esc(c.status)}</small></div></div><div class="chat-b">${c.me ? `<div class="bub me">${esc(c.me)}</div>` : ''}${c.her ? `<div class="bub her">${esc(c.her)}</div>` : ''}</div></div>`;
   const head = `<div class="ms-h"><b class="rq">${esc(c.title)}</b>${c.tag ? `<span>${esc(c.tag)}</span>` : ''}</div>${im(c.img, 'ms-hero')}`, btn = c.btn ? `<div class="ms-b">${esc(c.btn)}</div>` : '';
   if (c.kind === 'menu') return `<div class="ms">${head}${(c.rows || []).map(r => `<div class="ms-row"><span>${esc(r.n)}</span><span class="num">${esc(r.p)}</span></div>`).join('')}${btn}</div>`;
@@ -42,7 +42,8 @@ function scrHTML(c) {
   return `<div class="ms">${head}${c.text ? `<p>${esc(c.text)}</p>` : ''}${(c.imgs || []).filter(Boolean).length ? `<div class="ms-g">${c.imgs.filter(Boolean).map(s => im(s)).join('')}</div>` : ''}${btn}</div>`;
 }
 const SCR = {}; shops.forEach((s, i) => SCR['s' + i] = s.scr); SCR.end = EN.scr || { kind: 'chat' };
-if (H.screen === 'own' && H.shot) SCR.hero = { shot: H.shot }; if (HW.screen === 'own' && HW.shot) SCR.how = { shot: HW.shot };
+const ownScr = o => ({ shot: o.shot, shotZoom: o.shotZoom, shotY: o.shotY, shotBg: o.shotBg, btn: o.shotBtn });
+if (H.screen === 'own' && H.shot) SCR.hero = ownScr(H); if (HW.screen === 'own' && HW.shot) SCR.how = ownScr(HW);
 const shopIdx = k => { const i = shops.findIndex(s => s.k === k); return i < 0 ? 0 : i };
 $('screens').innerHTML = Object.keys(SCR).map(k => `<div class="scr" data-k="${k}">${scrHTML(SCR[k])}</div>`).join('');
 const sideHTML = i => `<span class="dev"><span class="glassy">${scrHTML(shops[i].scr)}</span></span>`;
