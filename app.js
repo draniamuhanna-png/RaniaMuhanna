@@ -91,7 +91,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove(
 /* صفحة داخلية تعرض موقع المثال دون الخروج من الموقع، وأيقونة لفتح الموقع الأصلي */
 const vw = $('vw'), vwF = $('vwF'), vwO = $('vwO');
 const fixU = u => { u = String(u || '').trim(); return !u ? '' : /^https?:\/\//i.test(u) ? u : 'https://' + u.replace(/^\/+/, '') };
-function openShop(i) { const s = shops[i] || {}, u = fixU(s.link); if (!u) { notReady(); return }
+function openShop(i) { const s = shops[i] || {}, u = fixU(s.link); try { if (window.__own) { const id = 'shop:' + (s.key || i); window.__own('view', id, s.name || '') } } catch (e) { } if (!u) { notReady(); return }
   tx('vwT', s.name); tx('vwBack', S.viewBack || 'رجوع'); tx('vwTip', S.openOrig || 'افتح الموقع الأصلي'); vwO.href = u; vwO.setAttribute('aria-label', S.openOrig || 'افتح الموقع الأصلي');
   vwF.src = u; vw.hidden = false; document.body.style.overflow = 'hidden'; vwO.classList.add('tipon'); setTimeout(() => vwO.classList.remove('tipon'), 2200) }
 function closeShop() { vw.hidden = true; vwF.src = 'about:blank'; document.body.style.overflow = '' }

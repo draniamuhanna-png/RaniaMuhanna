@@ -61,7 +61,9 @@ window.SITE = {
           "assets/bio/m-4.jpg"
         ],
         "btn": "عاين الموقع",
-        "shot": ""
+        "shot": "assets/img/u-l66wtuozr.jpg",
+        "shotY": 5,
+        "shotBg": "#e9dfcd"
       }
     },
     {
@@ -221,5 +223,11 @@ window.SITE = {
     "hBtn": {
       "dy": -68
     }
+  },
+  "owner": {
+    "on": true,
+    "site": "raniamuhanna",
+    "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6cWhjcWV4ZXVrY3Z1dG9mcGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMTgwODAsImV4cCI6MjExMzU5NDA4MH0.LuESZ2XKkOQ75QPTv-5Wjx7oWvi3escnikA-u4CL6Xg",
+    "url": "https://rzqhcqexeukcvutofpav.supabase.co"
   }
 };
